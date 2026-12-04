@@ -40,6 +40,24 @@ Install the APK. On first launch a short onboarding presents the modules and ask
 
 Everything runs on the phone: nothing is collected or sent anywhere, and the app has no internet permission.
 
+### Installation blocked by Play Protect?
+
+You may see:
+
+> *This app can request access to sensitive data. This can increase the risk of identity theft or financial fraud.*
+
+This is Google Play Protect's fraud protection. It blocks **any** app installed from a browser, a messaging app or a file manager that declares the **accessibility service** or **notification access**, regardless of what the app actually does. Nothing Toolkit needs both (they power the Capsule and the Essential Key), so it is blocked by design, not because it was found to be harmful.
+
+Ways to install it:
+
+1. **ADB from a computer** (recommended; if you use the Essential Key module you need ADB anyway):
+   ```bash
+   adb install NothingToolkit-<version>.apk
+   ```
+2. **Temporarily turn off Play Protect scanning**: *Play Store → profile picture → Play Protect → ⚙ → Scan apps with Play Protect* off, install the APK, then turn scanning back on.
+
+The app does not use the internet, does not read screen content and does not access SMS. The source code is all here to check.
+
 Each module can be switched on and off from the Home screen. The Essential Key module is **off by default**, so the key keeps its usual behaviour until you decide otherwise.
 
 ## Languages
@@ -51,6 +69,10 @@ English, Italiano, Español, Deutsch, Français. On Android 13+ the language can
 - TalkBack: the capsule announces its content and state, exposes expand/collapse and "open the app", and media quick actions (play/pause, next, previous); progress bars report and accept a percentage; settings rows are single switches; titles and sections are headings.
 - Font size: screens grow with the system font size; the capsule follows it up to 130%, like the status bar, so it is never clipped.
 - Large screens: content is limited to a readable width on tablets, foldables and landscape.
+
+## Reporting a problem
+
+Found a bug or have an idea? Please read **[How to report an issue](docs/reporting-issues.md)**: a clear title, the device details and the steps to reproduce make it much faster to fix.
 
 ## Build
 
