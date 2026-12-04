@@ -12,7 +12,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.rix.nothingtoolkit.data.settingsRepository
+import com.rix.nothingtoolkit.data.SettingsRepository
 import com.rix.nothingtoolkit.essential.KeyMappingRepository
 import com.rix.nothingtoolkit.ui.AppRoot
 import com.rix.nothingtoolkit.ui.AppViewModel
@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val vm = viewModel {
-                AppViewModel(applicationContext.settingsRepository, KeyMappingRepository(applicationContext))
+                AppViewModel(SettingsRepository.get(applicationContext), KeyMappingRepository(applicationContext))
             }
             val settings by vm.settings.collectAsStateWithLifecycle()
             NothingTheme(dynamicColor = settings?.dynamicColor ?: true) {

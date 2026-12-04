@@ -15,3 +15,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "NothingToolkit"
 include(":app")
+include(":core:ui", ":core:data", ":feature:capsule", ":feature:essential")

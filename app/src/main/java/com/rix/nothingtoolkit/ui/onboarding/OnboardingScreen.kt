@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.rix.nothingtoolkit.R
+import com.rix.nothingtoolkit.core.ui.R
 import com.rix.nothingtoolkit.ui.AppViewModel
 import com.rix.nothingtoolkit.ui.components.DotGridBackground
 import com.rix.nothingtoolkit.ui.components.IconBadge

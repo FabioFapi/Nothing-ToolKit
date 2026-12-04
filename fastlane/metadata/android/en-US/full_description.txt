@@ -1,0 +1,14 @@
+Three tools for Nothing phones, in one app and in Nothing's own visual language: monochrome, dot-matrix typography and a single red accent (or Material You dynamic colours).
+
+<b>Capsule</b>
+An island around the front camera with live activities: music with controls, calls (answer, decline, timer), timers, Live Updates and downloads, notifications with quick reply, charger and headphones events. A second activity sits in a bubble next to it. It hides when the notification shade is open, in full-screen apps and on the lock screen.
+
+<b>Essential Key</b>
+Your own actions for single, double, triple and long press: flashlight, screenshot, lock, home, back, recents, notifications, quick settings, media, volume or any app. Off by default: the key keeps its usual behaviour until you assign a gesture.
+
+<b>Privacy</b>
+Everything runs on the phone. No internet permission. The accessibility service never reads screen content: it draws the capsule, checks the position of system windows and receives the Essential Key.
+
+Languages: English, Italiano, Español, Deutsch, Français.
+
+Independent project, not affiliated with Nothing Technology Limited.

@@ -1,0 +1,1 @@
+First release: Capsule (music, calls, timers, Live Updates, notifications with quick reply, system events, split capsule) and Essential Key actions. 5 languages.

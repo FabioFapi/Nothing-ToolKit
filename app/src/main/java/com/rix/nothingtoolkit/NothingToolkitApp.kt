@@ -1,12 +1,9 @@
 /**
- * Application class. Owns the process-wide [com.rix.nothingtoolkit.data.SettingsRepository], shared by
- * the activity, the accessibility service and the notification listener (they all run in this process).
+ * Application class of Nothing Toolkit. Shared state lives in the modules themselves
+ * (for example [com.rix.nothingtoolkit.data.SettingsRepository.get]).
  */
 package com.rix.nothingtoolkit
 
 import android.app.Application
-import com.rix.nothingtoolkit.data.SettingsRepository
 
-class NothingToolkitApp : Application() {
-    val settingsRepository by lazy { SettingsRepository(this) }
-}
+class NothingToolkitApp : Application()

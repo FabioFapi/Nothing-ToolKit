@@ -1,0 +1,53 @@
+# Nothing Toolkit builds. Nothing is built automatically: builds start only from these lanes,
+# run from the repository root:
+#
+#   bundle exec fastlane apk                  signed core release APK in build/release/
+#   bundle exec fastlane apk edition:full     full edition (needs the private src/full sources)
+#   bundle exec fastlane check                validate the store metadata (F-Droid / fastlane)
+#
+# Signing comes from nothingtoolkit.keystoreProperties in local.properties (see README).
+
+def root
+  File.expand_path("..", __dir__)
+end
+
+def version
+  gradle = File.read(File.join(root, "app", "build.gradle.kts"))
+  [gradle[/versionName = "([^"]+)"/, 1], gradle[/versionCode = (\d+)/, 1]]
+end
+
+default_platform(:android)
+
+platform :android do
+  desc "Build the signed release APK (edition:core by default)"
+  lane :apk do |options|
+    edition = (options[:edition] || "core").to_s
+    UI.user_error!("edition must be core or full") unless %w[core full].include?(edition)
+    task = "assemble#{edition.capitalize}Release"
+    gradle(project_dir: root, task: ":app:#{task}")
+    name, code = version
+    src = File.join(root, "app", "build", "outputs", "apk", edition, "release", "app-#{edition}-release.apk")
+    UI.user_error!("APK not found: #{src}") unless File.exist?(src)
+    out = File.join(root, "build", "release")
+    FileUtils.mkdir_p(out)
+    dest = File.join(out, "NothingToolkit-#{name}#{edition == 'core' ? '' : "-#{edition}"}.apk")
+    FileUtils.cp(src, dest)
+    UI.success("#{dest} (versionCode #{code})")
+  end
+
+  desc "Validate fastlane metadata lengths and the changelog of the current versionCode"
+  lane :check do
+    _, code = version
+    Dir.glob(File.join(root, "fastlane", "metadata", "android", "*")).each do |dir|
+      lang = File.basename(dir)
+      { "title.txt" => 50, "short_description.txt" => 80, "full_description.txt" => 4000 }.each do |file, max|
+        path = File.join(dir, file)
+        UI.user_error!("#{lang}/#{file} missing") unless File.exist?(path)
+        size = File.read(path).strip.length
+        UI.user_error!("#{lang}/#{file} is #{size} chars (max #{max})") if size > max
+      end
+      UI.important("#{lang}: changelogs/#{code}.txt missing") unless File.exist?(File.join(dir, "changelogs", "#{code}.txt"))
+    end
+    UI.success("Metadata OK")
+  end
+end

@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.rix.nothingtoolkit.R
+import com.rix.nothingtoolkit.core.ui.R
 import com.rix.nothingtoolkit.essential.KeyAction
 import com.rix.nothingtoolkit.mirror.Mirrors
 import com.rix.nothingtoolkit.ui.AppViewModel
@@ -62,6 +62,9 @@ fun HomeScreen(viewModel: AppViewModel, onOpenCapsule: () -> Unit, onOpenEssenti
     val mappings by viewModel.mappings.collectAsStateWithLifecycle()
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refreshPermissions(context) }
+    val version = remember {
+        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
+    }
 
     ToolkitScreen(title = null, onBack = null) {
         item { Hero(active = permissions.core) }
@@ -122,7 +125,7 @@ fun HomeScreen(viewModel: AppViewModel, onOpenCapsule: () -> Unit, onOpenEssenti
 
         item {
             Text(
-                "NOTHING TOOLKIT 0.2.0 · FONT DOTO (SIL OFL 1.1)",
+                "NOTHING TOOLKIT $version · FONT DOTO (SIL OFL 1.1)",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.fillMaxWidth().padding(top = 16.dp),

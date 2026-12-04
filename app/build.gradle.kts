@@ -89,13 +89,15 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":core:ui"))
+    implementation(project(":core:data"))
+    implementation(project(":feature:capsule"))
+    implementation(project(":feature:essential"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.lifecycle.service)
     implementation(libs.androidx.savedstate.ktx)
-    implementation(libs.androidx.datastore.preferences)
     // Private libraries of the full edition (kept out of the repository, see .gitignore).
     if (hasFullEdition) "fullImplementation"(fileTree("libs") { include("*.aar") })
 

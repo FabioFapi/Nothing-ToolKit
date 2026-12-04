@@ -54,14 +54,13 @@ import com.rix.nothingtoolkit.capsule.CapsuleHost
 import com.rix.nothingtoolkit.capsule.CapsuleStore
 import com.rix.nothingtoolkit.capsule.CutoutSpec
 import com.rix.nothingtoolkit.data.CapsuleSettings
+import com.rix.nothingtoolkit.data.ToolkitService
 import com.rix.nothingtoolkit.data.settingsRepository
 import com.rix.nothingtoolkit.ui.theme.NothingTheme
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -167,7 +166,7 @@ class ToolkitAccessibilityService : AccessibilityService() {
         applyGeometry()
         windowManager.addView(container, params)
         owner.resume()
-        running.value = true
+        ToolkitService.setRunning(true)
 
         scope.launch {
             settingsRepository.settings.collect {
@@ -247,7 +246,7 @@ class ToolkitAccessibilityService : AccessibilityService() {
     override fun onInterrupt() = Unit
 
     override fun onDestroy() {
-        running.value = false
+        ToolkitService.setRunning(false)
         systemEvents.stop()
         essentialKey.stop()
         runCatching { unregisterReceiver(keyguardReceiver) }
@@ -370,9 +369,6 @@ class ToolkitAccessibilityService : AccessibilityService() {
             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
             WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED
 
-        private val running = MutableStateFlow(false)
         private const val TAG = "CapsuleOverlay"
-
-        val isRunning: StateFlow<Boolean> = running.asStateFlow()
     }
 }

@@ -1,0 +1,14 @@
+Tre strumenti per i telefoni Nothing, in un'unica app e nello stile di Nothing: monocromo, caratteri a matrice di punti e un solo accento rosso (oppure i colori dinamici di Material You).
+
+<b>Capsula</b>
+Un'isola attorno alla fotocamera con attività dal vivo: musica con controlli, chiamate (rispondi, rifiuta, durata), timer, Live Updates e download, notifiche con risposta rapida, caricatore e cuffie. Una seconda attività compare in una bollina accanto. Si nasconde con la tendina aperta, nelle app a schermo intero e sulla schermata di blocco.
+
+<b>Tasto Essential</b>
+Azioni tue per pressione singola, doppia, tripla e lunga: torcia, screenshot, blocco, home, indietro, recenti, notifiche, impostazioni rapide, media, volume o qualsiasi app. Spento di default: il tasto funziona come sempre finché non assegni un gesto.
+
+<b>Privacy</b>
+Tutto gira sul telefono. Nessun permesso internet. Il servizio di accessibilità non legge mai lo schermo: disegna la capsula, controlla la posizione delle finestre di sistema e riceve il tasto Essential.
+
+Lingue: English, Italiano, Español, Deutsch, Français.
+
+Progetto indipendente, non affiliato a Nothing Technology Limited.

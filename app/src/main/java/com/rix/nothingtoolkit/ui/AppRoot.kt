@@ -25,7 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.rix.nothingtoolkit.essential.GestureType
 import com.rix.nothingtoolkit.essential.KeyAction
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.rix.nothingtoolkit.data.SettingsRepository
+import com.rix.nothingtoolkit.essential.KeyMappingRepository
 import com.rix.nothingtoolkit.ui.capsule.CapsuleScreen
+import com.rix.nothingtoolkit.ui.capsule.CapsuleViewModel
+import com.rix.nothingtoolkit.ui.essential.EssentialViewModel
 import com.rix.nothingtoolkit.ui.essential.AppPickerScreen
 import com.rix.nothingtoolkit.ui.essential.EssentialScreen
 import com.rix.nothingtoolkit.ui.home.HomeScreen
@@ -42,6 +48,10 @@ fun AppRoot(viewModel: AppViewModel) {
         OnboardingScreen(viewModel) { viewModel.update { it.copy(onboardingDone = true) } }
         return
     }
+
+    val context = LocalContext.current.applicationContext
+    val capsuleViewModel = viewModel { CapsuleViewModel(SettingsRepository.get(context)) }
+    val essentialViewModel = viewModel { EssentialViewModel(SettingsRepository.get(context), KeyMappingRepository(context)) }
 
     var stack by rememberSaveable { mutableStateOf(listOf(HOME)) }
     fun push(route: String) { stack = stack + route }
@@ -61,12 +71,12 @@ fun AppRoot(viewModel: AppViewModel) {
         label = "nav",
     ) { (_, route) ->
         when {
-            route == CAPSULE -> CapsuleScreen(viewModel, onBack = ::pop)
-            route == ESSENTIAL -> EssentialScreen(viewModel, onBack = ::pop, onPickApp = { push(PICKER + it.name) })
+            route == CAPSULE -> CapsuleScreen(capsuleViewModel, onBack = ::pop)
+            route == ESSENTIAL -> EssentialScreen(essentialViewModel, onBack = ::pop, onPickApp = { push(PICKER + it.name) })
             route.startsWith(PICKER) -> {
                 val gesture = GestureType.valueOf(route.removePrefix(PICKER))
                 AppPickerScreen(gesture, onBack = ::pop) { pkg, label ->
-                    viewModel.setMapping(gesture, KeyAction.OpenApp(pkg, label))
+                    essentialViewModel.setMapping(gesture, KeyAction.OpenApp(pkg, label))
                     pop()
                 }
             }

@@ -1,24 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Nothing Toolkit manifest.
+  Nothing Toolkit app shell.
   - One accessibility service hosts every module (capsule overlay, Essential Key, optional capsule mirror).
-  - The notification listener feeds the capsule and grants access to media sessions.
+  - Feature modules declare their own components, permissions and package visibility.
   - Optional editions may add their own entries through their source set manifest.
-  - Package visibility is limited to launcher apps and the two Nothing apps that own the Essential Key.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <uses-permission android:name="android.permission.FLASHLIGHT" />
-    <uses-permission android:name="android.permission.VIBRATE" />
-
-    <queries>
-        <package android:name="com.nothing.ntessentialspace" />
-        <package android:name="com.nothing.ntessentialrecorder" />
-        <intent>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent>
-    </queries>
 
     <application
         android:name=".NothingToolkitApp"
@@ -51,16 +38,6 @@
             <meta-data
                 android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service_config" />
-        </service>
-
-        <service
-            android:name=".service.CapsuleNotificationListener"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
-            <intent-filter>
-                <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
         </service>
     </application>
 </manifest>

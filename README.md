@@ -103,14 +103,13 @@ On CI the same values can come from the `SIGNING_STORE_FILE`, `SIGNING_STORE_PAS
 ### Project layout
 
 ```
-app/src/main/java/com/rix/nothingtoolkit/
-├── capsule/     capsule model, priorities and Compose UI
-├── service/     accessibility service (overlay, window state, key events),
-│                notification listener, media sessions, system events
-├── essential/   Essential Key gestures, actions and mappings
-├── mirror/      optional extension point to mirror the capsule elsewhere
-├── data/        settings (DataStore)
-└── ui/          onboarding, home, module screens, components and theme
+app/                 app shell: activity, the single accessibility service (overlay, window state,
+                     key events), navigation, Home, onboarding, launcher icon, editions
+core/ui/             design system: theme, Doto typography, dot-matrix components, icons, all strings
+core/data/           settings (DataStore) and the shared state of the accessibility service
+feature/capsule/     capsule model, priorities and UI, notification listener, media sessions,
+                     system events, overlay helpers, Capsule screen
+feature/essential/   Essential Key gestures, actions and mappings, Essential Key and app picker screens
 ```
 
 ## License
