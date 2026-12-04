@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Essential Key module: flashlight action, launcher apps for "open app", and visibility of the two
+  Nothing apps that own the key (to show whether they have been disabled).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.FLASHLIGHT" />
+
+    <queries>
+        <package android:name="com.nothing.ntessentialspace" />
+        <package android:name="com.nothing.ntessentialrecorder" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+</manifest>
