@@ -1,0 +1,1 @@
+Progetto diviso in moduli, metadati e screenshot per gli store, capsula nascosta sulla schermata di blocco per default, miglioramenti di accessibilità (TalkBack, dimensione caratteri, schermi grandi), tasto Essential spento per default.

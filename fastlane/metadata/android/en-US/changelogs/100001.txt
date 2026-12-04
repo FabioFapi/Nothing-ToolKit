@@ -1,0 +1,1 @@
+Multi-module project, store metadata and screenshots, Capsule hidden on the lock screen by default, accessibility improvements (TalkBack, font size, large screens), Essential Key off by default.
