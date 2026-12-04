@@ -1,7 +1,7 @@
 # Nothing Toolkit builds. Nothing is built automatically: builds start only from these lanes,
 # run from the repository root:
 #
-#   bundle exec fastlane apk                  signed core release APK in build/release/
+#   bundle exec fastlane apk                  signed core release APK: build/release/nothing-toolkit.apk
 #   bundle exec fastlane apk edition:full     full edition (needs the private src/full sources)
 #   bundle exec fastlane check                validate the store metadata (F-Droid / fastlane)
 #
@@ -22,6 +22,12 @@ platform :android do
   desc "Build the signed release APK (edition:core by default)"
   lane :apk do |options|
     edition = (options[:edition] || "core").to_s
+    # Reproducible builds (F-Droid): the APK embeds the git commit, so it must be built from the
+    # tagged commit with a clean tree to match the build made by F-Droid.
+    dirty = !sh("git -C #{root} status --porcelain", log: false).strip.empty?
+    tag = sh("git -C #{root} tag --points-at HEAD", log: false).strip
+    UI.important("Working tree has uncommitted changes: the APK will not match F-Droid's build") if dirty
+    UI.important("HEAD is not tagged: tag the release commit before building the published APK") if tag.empty?
     UI.user_error!("edition must be core or full") unless %w[core full].include?(edition)
     task = "assemble#{edition.capitalize}Release"
     gradle(project_dir: root, task: ":app:#{task}")
@@ -30,7 +36,8 @@ platform :android do
     UI.user_error!("APK not found: #{src}") unless File.exist?(src)
     out = File.join(root, "build", "release")
     FileUtils.mkdir_p(out)
-    dest = File.join(out, "NothingToolkit-#{name}#{edition == 'core' ? '' : "-#{edition}"}.apk")
+    # Published asset name, referenced by the F-Droid metadata (Binaries).
+    dest = File.join(out, edition == "core" ? "nothing-toolkit.apk" : "nothing-toolkit-#{edition}.apk")
     FileUtils.cp(src, dest)
     UI.success("#{dest} (versionCode #{code})")
   end
