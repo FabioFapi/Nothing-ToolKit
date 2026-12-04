@@ -91,7 +91,11 @@ app/src/main/java/com/rix/nothingtoolkit/
 └── ui/          onboarding, home, module screens, components and theme
 ```
 
-## Credits
+## License
+
+Nothing Toolkit is released under the [MIT License](LICENSE).
+
+Bundled third-party assets keep their own licences:
 
 - [Doto](https://github.com/oliverlalan/Doto) by Oliver Lalan, SIL Open Font License 1.1 (see `OFL-Doto.txt`).
 
